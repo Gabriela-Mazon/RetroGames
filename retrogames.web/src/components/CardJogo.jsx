@@ -6,12 +6,12 @@ function CardJogo({ jogo }) {
 
   return (
     <article className="card rg-game-card h-100">
-      <div className="card-body d-flex flex-column p-4">
-        <div className="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
-          <span className="rg-platform-pill">{jogo.nomePlataforma}</span>
-          <span className="text-muted small fw-semibold">{jogo.anoLancamento}</span>
-        </div>
+      <div className="rg-card-top-strip d-flex justify-content-between align-items-center gap-2 flex-wrap">
+        <span className="rg-platform-pill">{jogo.nomePlataforma}</span>
+        <span className="rg-year-tag">{jogo.anoLancamento}</span>
+      </div>
 
+      <div className="card-body d-flex flex-column p-3 p-md-4">
         <h2 className="card-title h5 mb-2">
           {jogo.nome}
         </h2>
@@ -31,7 +31,7 @@ function CardJogo({ jogo }) {
           ))}
         </div>
 
-        <div className="mt-auto pt-3 border-top">
+        <div className="mt-auto rg-card-footer-band">
           <div className="d-flex justify-content-between align-items-center gap-2 mb-3 flex-wrap">
             <p className="fs-4 fw-bold mb-0 rg-price">
               {formatarPreco(jogo.preco)}
@@ -39,11 +39,11 @@ function CardJogo({ jogo }) {
 
             {esgotado ? (
               <span className="badge rg-badge-esgotado">
-                Esgotado
+                ✕ Esgotado
               </span>
             ) : (
               <span className="badge rg-badge-estoque">
-                Em estoque ({jogo.estoque})
+                ● Em estoque ({jogo.estoque})
               </span>
             )}
           </div>

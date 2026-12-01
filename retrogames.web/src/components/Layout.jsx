@@ -5,15 +5,22 @@ import { obterMensagemErro } from '../api/erros'
 import { useAutenticacao } from '../hooks/useAutenticacao'
 import { useCarrinho } from '../hooks/useCarrinho'
 
-function IconeJoystick() {
+function IconeCartucho() {
   return (
-    <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#0F0A1F" />
-      <rect x="3" y="3" width="58" height="58" rx="13" stroke="#22D3EE" strokeWidth="3" />
-      <rect x="16" y="40" width="32" height="10" rx="4" fill="#8B5CF6" />
-      <path d="M32 23v17" stroke="#F8FAFC" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="32" cy="19" r="7" fill="#EC4899" stroke="#22D3EE" strokeWidth="2.5" />
-      <circle cx="41" cy="45" r="2.5" fill="#22D3EE" />
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#F6F4FA" />
+      <rect x="3" y="3" width="58" height="58" rx="11" stroke="#2A1748" strokeWidth="3" />
+      <path
+        d="M15 12h34a3 3 0 0 1 3 3v34a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V15a3 3 0 0 1 3-3Z"
+        fill="#FFFFFF"
+        stroke="#2A1748"
+        strokeWidth="2.5"
+      />
+      <rect x="16" y="15" width="32" height="5" rx="1.5" fill="#8B5CF6" />
+      <rect x="16" y="23" width="32" height="19" rx="2.5" fill="#5B21B6" stroke="#2A1748" strokeWidth="2" />
+      <rect x="20" y="27" width="16" height="3.5" rx="1" fill="#F59E0B" />
+      <rect x="20" y="33.5" width="24" height="3" rx="1" fill="#ECE7F6" />
+      <path d="M19 47v4M25 47v4M31 47v4M37 47v4M43 47v4" stroke="#D97706" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   )
 }
@@ -90,10 +97,10 @@ function Layout() {
   return (
     <div className="d-flex flex-column min-vh-100">
       <header>
-        <nav className="navbar navbar-expand-lg navbar-dark rg-navbar" aria-label="Navegação principal">
+        <nav className="navbar navbar-expand-lg navbar-light rg-navbar" aria-label="Navegação principal">
           <div className="container">
             <NavLink className="navbar-brand d-inline-flex align-items-center gap-2 fw-bold" to="/">
-              <IconeJoystick />
+              <IconeCartucho />
               <span>RetroGames</span>
             </NavLink>
 
@@ -147,7 +154,7 @@ function Layout() {
                       Administração
                     </button>
 
-                    <ul className="dropdown-menu dropdown-menu-dark">
+                    <ul className="dropdown-menu">
                       <li>
                         <NavLink className="dropdown-item" to="/admin/jogos">
                           Jogos
@@ -172,7 +179,7 @@ function Layout() {
 
                     <button
                       type="button"
-                      className="btn btn-outline-light"
+                      className="btn btn-outline-secondary"
                       onClick={encerrarSessao}
                       disabled={saindo}
                     >
@@ -181,7 +188,7 @@ function Layout() {
                   </div>
                 ) : (
                   <div className="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
-                    <NavLink className="btn btn-outline-light" to="/cadastro">
+                    <NavLink className="btn btn-outline-secondary" to="/cadastro">
                       Criar conta
                     </NavLink>
                     <NavLink className="btn rg-btn-accent" to="/login">
@@ -205,14 +212,14 @@ function Layout() {
         <Outlet />
       </main>
 
-      <footer className="rg-footer text-white py-4 mt-4">
+      <footer className="rg-footer py-4 mt-4">
         <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
           <div className="d-inline-flex align-items-center gap-2 fw-semibold">
-            <IconeJoystick />
+            <IconeCartucho />
             <span>RetroGames — Loja de jogos retrô</span>
           </div>
           <small className="rg-footer-note">
-            Clássicos preservados com compra segura e estoque em tempo real
+            Acervo editorial de jogos retrô · compra segura e estoque em tempo real
           </small>
         </div>
       </footer>

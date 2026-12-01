@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
-import heroArcade from '../../assets/hero-arcade.png'
+import heroAcervo from '../../assets/hero-acervo.jpg'
 import { jogoApi, plataformaApi, generoApi } from '../../api/servicos'
 import { obterMensagemErro } from '../../api/erros'
 import { useAutenticacao } from '../../hooks/useAutenticacao'
@@ -162,164 +162,224 @@ function Catalogo() {
 
   return (
     <section>
-      <div
-        className="rg-hero p-4 p-md-5 mb-4"
-        style={{ backgroundImage: `url(${heroArcade})`, backgroundPosition: 'right 68%' }}
-      >
-        <div className="rg-hero-content">
-          <span className="rg-hero-eyebrow">Acervo retrô selecionado</span>
-          <h1 className="display-6 fw-bold mb-2">Catálogo de jogos</h1>
-          <p className="mb-3">
-            Cartuchos e mídias físicas revisadas por plataforma e estado de conservação, com estoque atualizado em tempo real.
-          </p>
-          <div className="d-flex flex-wrap gap-2">
-            <a href="#filtros-catalogo" className="btn rg-btn-accent">
-              Explorar catálogo
-            </a>
-            {!estaAutenticado && (
-              <Link to="/cadastro" className="btn btn-outline-light">
-                Criar conta grátis
-              </Link>
-            )}
+      <div className="rg-hero-editorial mb-4">
+        <div className="row g-4 align-items-center p-4 p-md-5">
+          <div className="col-12 col-lg-7">
+            <span className="rg-hero-eyebrow">Acervo retrô de colecionador</span>
+            <h1 className="display-6 fw-bold mb-2">Catálogo de jogos</h1>
+            <p className="rg-hero-lead mb-3">
+              Cartuchos e mídias físicas revisadas por plataforma e estado de conservação, com estoque atualizado em tempo real.
+            </p>
+
+            <div className="rg-hero-badges mb-4">
+              <span className="rg-hero-tag">Mídia física revisada</span>
+              <span className="rg-hero-tag">Conservação classificada</span>
+              <span className="rg-hero-tag">Estoque em tempo real</span>
+            </div>
+
+            <div className="d-flex flex-wrap gap-2">
+              <a href="#filtros-catalogo" className="btn btn-primary">
+                Explorar catálogo
+              </a>
+              {!estaAutenticado && (
+                <Link to="/cadastro" className="btn btn-outline-secondary">
+                  Criar conta grátis
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="col-12 col-lg-5">
+            <figure className="rg-hero-frame mb-0">
+              <img
+                src={heroAcervo}
+                alt="Ilustração editorial de cartuchos e consoles clássicos do acervo RetroGames"
+                className="rg-hero-img"
+              />
+              <figcaption className="rg-hero-caption d-flex justify-content-between align-items-center">
+                <span>8-bit a 32-bit</span>
+                <span>Edição revisada</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
-
-      <form
-        id="filtros-catalogo"
-        className="rg-filter-card row g-3 mb-4"
-        onSubmit={pesquisar}
-      >
-        <div className="col-12 col-md-4">
-          <label htmlFor="busca" className="form-label fw-semibold">
-            Pesquisar jogo
-          </label>
-
-          <input
-            key={busca}
-            id="busca"
-            name="busca"
-            className="form-control"
-            placeholder="Digite o nome do jogo"
-            defaultValue={busca}
-          />
-        </div>
-
-        <div className="col-12 col-md-3">
-          <label htmlFor="plataforma" className="form-label fw-semibold">
-            Plataforma
-          </label>
-
-          <select
-            id="plataforma"
-            className="form-select"
-            value={idPlataforma}
-            onChange={(evento) =>
-              alterarFiltro('idPlataforma', evento.target.value)
-            }
-          >
-            <option value="">Todas</option>
-
-            {plataformas.map((plataforma) => (
-              <option key={plataforma.id} value={plataforma.id}>
-                {plataforma.nome}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="col-12 col-md-3">
-          <label htmlFor="genero" className="form-label fw-semibold">
-            Gênero
-          </label>
-
-          <select
-            id="genero"
-            className="form-select"
-            value={idGenero}
-            onChange={(evento) =>
-              alterarFiltro('idGenero', evento.target.value)
-            }
-          >
-            <option value="">Todos</option>
-
-            {generos.map((genero) => (
-              <option key={genero.id} value={genero.id}>
-                {genero.nome}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="col-12 col-md-2 d-flex align-items-end">
-          <button type="submit" className="btn btn-primary w-100">
-            Buscar
-          </button>
-        </div>
-      </form>
 
       {erroFiltros && (
         <MensagemErro mensagem={erroFiltros} />
       )}
 
-      {carregandoInicial ? (
-        <Carregando texto="Carregando jogos..." />
-      ) : erroJogos ? (
-        <MensagemErro
-          mensagem={erroJogos}
-          aoTentarNovamente={() => setTentativa((valor) => valor + 1)}
-        />
-      ) : (
-        <>
-          <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3" style={{ minHeight: 36 }}>
-            <p className="text-muted fw-medium mb-0">
-              {dados.totalItens} jogo(s) encontrado(s).
-              {atualizando && (
-                <span className="ms-2 small text-info" role="status">
-                  Atualizando…
-                </span>
-              )}
-            </p>
+      <div className="row g-4 align-items-start">
+        <div className="col-12 col-lg-3">
+          <aside id="filtros-catalogo" className="rg-filter-sidebar" aria-label="Filtros do catálogo">
+            <h2 className="rg-filter-heading">Filtrar acervo</h2>
 
-            {temFiltrosAtivos && (
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-secondary"
-                onClick={limparFiltros}
-              >
-                Limpar filtros
-              </button>
-            )}
-          </div>
+            <form onSubmit={pesquisar} className="d-grid gap-3">
+              <div>
+                <label htmlFor="busca" className="form-label fw-semibold">
+                  Pesquisar jogo
+                </label>
 
-          {dados.itens.length === 0 ? (
-            <EstadoVazio titulo="Nenhum jogo encontrado">
-              <p className="mb-3">Tente alterar a pesquisa ou limpar os filtros selecionados.</p>
-              {temFiltrosAtivos && (
-                <button type="button" className="btn btn-outline-primary" onClick={limparFiltros}>
-                  Limpar filtros
-                </button>
-              )}
-            </EstadoVazio>
-          ) : (
-            <div className={atualizando ? 'rg-atualizando' : ''} aria-busy={atualizando}>
-              <div className="row g-4">
-                {dados.itens.map((jogo) => (
-                  <div key={jogo.id} className="col-12 col-md-6 col-lg-4">
-                    <CardJogo jogo={jogo} />
-                  </div>
-                ))}
+                <input
+                  key={busca}
+                  id="busca"
+                  name="busca"
+                  className="form-control"
+                  placeholder="Digite o nome do jogo"
+                  defaultValue={busca}
+                />
               </div>
 
-              <Paginacao
-                pagina={dados.pagina}
-                totalPaginas={dados.totalPaginas}
-                aoMudar={mudarPagina}
-              />
-            </div>
+              <div>
+                <label htmlFor="plataforma" className="form-label fw-semibold">
+                  Plataforma
+                </label>
+
+                <select
+                  id="plataforma"
+                  className="form-select"
+                  value={idPlataforma}
+                  onChange={(evento) =>
+                    alterarFiltro('idPlataforma', evento.target.value)
+                  }
+                >
+                  <option value="">Todas</option>
+
+                  {plataformas.map((plataforma) => (
+                    <option key={plataforma.id} value={plataforma.id}>
+                      {plataforma.nome}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="genero" className="form-label fw-semibold">
+                  Gênero
+                </label>
+
+                <select
+                  id="genero"
+                  className="form-select"
+                  value={idGenero}
+                  onChange={(evento) =>
+                    alterarFiltro('idGenero', evento.target.value)
+                  }
+                >
+                  <option value="">Todos</option>
+
+                  {generos.map((genero) => (
+                    <option key={genero.id} value={genero.id}>
+                      {genero.nome}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="d-grid gap-2 pt-1">
+                <button type="submit" className="btn btn-primary w-100">
+                  Buscar
+                </button>
+
+                {temFiltrosAtivos && (
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary w-100"
+                    onClick={limparFiltros}
+                  >
+                    Limpar filtros
+                  </button>
+                )}
+              </div>
+            </form>
+
+            {plataformas.length > 0 && (
+              <div className="mt-4 pt-3 border-top">
+                <p className="small fw-bold text-muted mb-2">Atalhos por console</p>
+                <div className="rg-quick-chips">
+                  {plataformas.map((plataforma) => {
+                    const ativa = String(plataforma.id) === idPlataforma
+                    return (
+                      <button
+                        key={plataforma.id}
+                        type="button"
+                        className={`rg-quick-chip ${ativa ? 'is-active' : ''}`}
+                        aria-pressed={ativa}
+                        onClick={() =>
+                          alterarFiltro('idPlataforma', ativa ? '' : String(plataforma.id))
+                        }
+                      >
+                        {plataforma.nome}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+
+        <div className="col-12 col-lg-9">
+          {carregandoInicial ? (
+            <Carregando texto="Carregando jogos..." />
+          ) : erroJogos ? (
+            <MensagemErro
+              mensagem={erroJogos}
+              aoTentarNovamente={() => setTentativa((valor) => valor + 1)}
+            />
+          ) : (
+            <>
+              <div className="rg-results-bar d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <p className="text-muted fw-medium mb-0">
+                  {dados.totalItens} jogo(s) encontrado(s).
+                  {atualizando && (
+                    <span className="ms-2 small rg-status-updating" role="status">
+                      Atualizando…
+                    </span>
+                  )}
+                </p>
+
+                {temFiltrosAtivos && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-secondary"
+                    onClick={limparFiltros}
+                  >
+                    Limpar filtros
+                  </button>
+                )}
+              </div>
+
+              {dados.itens.length === 0 ? (
+                <EstadoVazio titulo="Nenhum jogo encontrado">
+                  <p className="mb-3">Tente alterar a pesquisa ou limpar os filtros selecionados.</p>
+                  {temFiltrosAtivos && (
+                    <button type="button" className="btn btn-outline-primary" onClick={limparFiltros}>
+                      Limpar filtros
+                    </button>
+                  )}
+                </EstadoVazio>
+              ) : (
+                <div className={atualizando ? 'rg-atualizando' : ''} aria-busy={atualizando}>
+                  <div className="row g-3 g-xl-4">
+                    {dados.itens.map((jogo) => (
+                      <div key={jogo.id} className="col-12 col-md-6 col-xl-4">
+                        <CardJogo jogo={jogo} />
+                      </div>
+                    ))}
+                  </div>
+
+                  <Paginacao
+                    pagina={dados.pagina}
+                    totalPaginas={dados.totalPaginas}
+                    aoMudar={mudarPagina}
+                  />
+                </div>
+              )}
+            </>
           )}
-        </>
-      )}
+        </div>
+      </div>
     </section>
   )
 }

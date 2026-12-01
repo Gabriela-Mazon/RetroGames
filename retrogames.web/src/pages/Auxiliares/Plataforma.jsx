@@ -319,8 +319,9 @@ function Plataforma() {
           Cadastre uma plataforma para começar.
         </EstadoVazio>
       ) : (
-        <div className="table-responsive">
-          <table className="table table-striped align-middle">
+        <div className="rg-table-card">
+          <div className="table-responsive">
+            <table className="table table-striped align-middle">
             <thead>
               <tr>
                 <th>Nome</th>
@@ -365,6 +366,7 @@ function Plataforma() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </section>

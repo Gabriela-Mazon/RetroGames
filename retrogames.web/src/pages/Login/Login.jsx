@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
@@ -35,7 +34,10 @@ function Login() {
   return (
     <section className="row justify-content-center">
       <div className="col-12 col-md-8 col-lg-5">
-        <h1 className="mb-4">Entrar</h1>
+        <div className="mb-3">
+          <span className="rg-auth-eyebrow">Acesso ao acervo</span>
+          <h1 className="mb-0 mt-1">Entrar</h1>
+        </div>
 
         <form onSubmit={enviar} className="card rg-auth-card">
           <div className="card-body p-4">

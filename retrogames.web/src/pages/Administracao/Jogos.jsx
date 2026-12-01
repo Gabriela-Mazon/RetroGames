@@ -160,14 +160,15 @@ const [erroDesativacao, setErroDesativacao] = useState('')
           <p className="text-muted">
             {dados.totalItens} jogo(s) encontrado(s).
             {atualizando && (
-              <span className="ms-2 small text-info" role="status">
+              <span className="ms-2 small rg-status-updating" role="status">
                 Atualizando…
               </span>
             )}
           </p>
 
-          <div className="table-responsive">
-            <table className="table table-striped align-middle">
+          <div className="rg-table-card">
+            <div className="table-responsive">
+              <table className="table table-striped align-middle">
               <thead>
                 <tr>
                   <th>Nome</th>
@@ -230,6 +231,7 @@ const [erroDesativacao, setErroDesativacao] = useState('')
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           <Paginacao

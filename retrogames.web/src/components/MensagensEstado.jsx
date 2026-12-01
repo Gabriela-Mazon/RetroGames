@@ -2,7 +2,7 @@ export function Carregando({ texto = 'Carregando...' }) {
   return (
     <div className="rg-state-box my-3" role="status" aria-live="polite">
       <div
-        className="spinner-border text-info"
+        className="spinner-border rg-spinner"
         aria-hidden="true"
       ></div>
 
@@ -40,9 +40,9 @@ export function EstadoVazio({ titulo, children }) {
     <div className="rg-state-box my-3">
       <div className="rg-state-icon" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <rect x="4" y="15" width="16" height="5" rx="2" stroke="currentColor" strokeWidth="2" />
-          <path d="M12 7v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="12" cy="5.5" r="2.5" stroke="currentColor" strokeWidth="2" />
+          <rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
+          <rect x="8" y="7" width="8" height="7" rx="1" stroke="currentColor" strokeWidth="2" />
+          <path d="M8 18v2M12 18v2M16 18v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
       </div>
 

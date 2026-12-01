@@ -63,7 +63,7 @@ function DetalheJogo() {
   return (
     <section>
       <Link to="/" className="btn btn-outline-secondary mb-4">
-        Voltar ao catálogo
+        ← Voltar ao catálogo
       </Link>
 
       {carregando ? (
@@ -78,26 +78,37 @@ function DetalheJogo() {
       ) : (
         <div className="row g-4">
           <div className="col-12 col-lg-8">
-            <div className="card shadow-sm h-100">
-              <div className="card-body p-4">
-                <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <div className="card rg-order-card h-100 overflow-hidden">
+              <div className="rg-card-top-strip d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div className="d-flex flex-wrap align-items-center gap-2">
                   <span className="rg-platform-pill">{jogo.nomePlataforma}</span>
-                  <span className="text-muted small fw-semibold">
-                    Lançado em {jogo.anoLancamento}
-                  </span>
+                  <span className="rg-year-tag">Lançado em {jogo.anoLancamento}</span>
                 </div>
+                <span className="rg-year-tag">REF #{jogo.id}</span>
+              </div>
 
+              <div className="card-body p-4">
                 <h1 className="mb-3">{jogo.nome}</h1>
 
-                <p className="mb-3">
-                  <strong>Condição:</strong>{' '}
-                  {jogo.descricaoCondicao}
-                </p>
+                <div className="row g-2 mb-4">
+                  <div className="col-12 col-sm-6">
+                    <div className="rg-spec-box">
+                      <span className="d-block small text-muted">Plataforma</span>
+                      <strong>{jogo.nomePlataforma}</strong>
+                    </div>
+                  </div>
+                  <div className="col-12 col-sm-6">
+                    <div className="rg-spec-box">
+                      <span className="d-block small text-muted">Condição de conservação</span>
+                      <strong>{jogo.descricaoCondicao}</strong>
+                    </div>
+                  </div>
+                </div>
 
                 <div className="mb-4">
-                  <strong>Gêneros:</strong>
+                  <strong className="d-block mb-2">Gêneros</strong>
 
-                  <div className="d-flex flex-wrap gap-2 mt-2">
+                  <div className="d-flex flex-wrap gap-2">
                     {jogo.generos.map((genero) => (
                       <span
                         key={genero.id}
@@ -120,7 +131,7 @@ function DetalheJogo() {
           </div>
 
           <div className="col-12 col-lg-4">
-            <aside className="card shadow-sm p-4">
+            <aside className="card rg-buy-box p-4">
               <p className="text-muted small mb-1">Valor unitário</p>
               <p className="fs-2 fw-bold mb-2 rg-price">
                 {formatarPreco(jogo.preco)}
@@ -129,13 +140,13 @@ function DetalheJogo() {
               {jogo.estoque > 0 && jogo.ativo ? (
                 <p className="mb-3">
                   <span className="badge rg-badge-estoque">
-                    Disponível — {jogo.estoque} unidade(s)
+                    ● Disponível — {jogo.estoque} unidade(s)
                   </span>
                 </p>
               ) : (
                 <p className="mb-3">
                   <span className="badge rg-badge-esgotado">
-                    Esgotado
+                    ✕ Esgotado
                   </span>
                 </p>
               )}
